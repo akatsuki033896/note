@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "334bf940004a3338",
+        "id": "1e713cf05253f295",
         "type": "tabs",
         "children": [
           {
-            "id": "5ed0457aa85dfa19",
+            "id": "c553fca8da85fb70",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "类型转换实践.md",
+                "file": "Project/QGIS Project/S52toMapBoxSVG.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "类型转换实践"
+              "title": "S52toMapBoxSVG"
             }
           }
         ]
@@ -34,6 +34,16 @@
         "id": "e25ab9e0b21040eb",
         "type": "tabs",
         "children": [
+          {
+            "id": "df6ae4550b4bc038",
+            "type": "leaf",
+            "state": {
+              "type": "notebook-navigator",
+              "state": {},
+              "icon": "notebook-navigator",
+              "title": "Notebook Navigator"
+            }
+          },
           {
             "id": "a68b22d5ddbcdb8b",
             "type": "leaf",
@@ -76,17 +86,7 @@
                 "searchQuery": ""
               },
               "icon": "lucide-bookmark",
-              "title": "书签"
-            }
-          },
-          {
-            "id": "df6ae4550b4bc038",
-            "type": "leaf",
-            "state": {
-              "type": "notebook-navigator",
-              "state": {},
-              "icon": "notebook-navigator",
-              "title": "Notebook Navigator"
+              "title": "Bookmarks"
             }
           }
         ]
@@ -128,12 +128,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "QGIS/PyQGIS part.1.md",
+                "file": "Project/QGIS Project/S52toMapBoxSVG.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "出链"
+              "title": "Outgoing links"
             }
           },
           {
@@ -171,7 +171,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Pasted image 20260922101208.png",
+                "file": "Project/QGIS Project/S52toMapBoxSVG.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -225,46 +225,46 @@
   },
   "active": "e2dfe03137802d98",
   "lastOpenFiles": [
-    "Effective C++ TLDR;.md",
-    "Modern CPP/static关键字.md",
-    "Clippings/clangd配置文件简介.md",
-    "类型转换实践.md",
-    "SVG.md",
-    "Pasted image 20260922101208.png",
-    "Electric Navigation Chart(ENC).md",
-    "CMake part.2.md",
-    "GIS/Build GDAL on macOS.md",
-    "Kanban.md",
-    "Git Quick Start.md",
-    "VSCode 设置 Shell.md",
-    "Welcome.md",
-    "GDAL",
-    "ABI standablility.md",
-    "Project/ECDIS/ECDIS-API.md",
-    "Project/ECDIS/xnRouteDesignElement.md",
-    "Project/ECDIS/S-124 航行警告.md",
-    "Project/ECDIS/README.md",
-    "Project/ECDIS/S-124 报警设置.md",
-    "Project/ECDIS/ECDIS Deploy Issue Log.md",
-    "Compiler/链接 part.1：静态链接.md",
-    "GIS/GEOS.md",
-    "GIS/GIS basic concept.md",
-    "S-129 SDK.md",
-    "Project/ECDIS/ECDIS-SDK.md",
-    "Project/QGIS Project/S-52 Vector Symbol Description Language.md",
+    "Project/QGIS Project/QGIS-Archieve-README.md",
+    "Project/QGIS Project/Map Protect Plugins API.md",
     "Project/QGIS Project/S52toMapBoxSVG.md",
+    "Project/S-421 for JadeECS.md",
+    "ARM/ARM Cortex-M structure.md",
+    "ARM/RTOS Introduction.md",
+    "ARM/Embedded System without OS.md",
+    "ARM/ARM working mode.md",
+    "Git Quick Start.md",
+    "ABI standablility.md",
+    "GIS/Electric Navigation Chart(ENC).md",
+    "GIS/Build GDAL on macOS.md",
+    "GIS/GEOS.md",
+    "Project/QGIS Project/S-52 Vector Symbol Description Language.md",
+    "Modern CPP/设计模式.md",
+    "Modern CPP/内存存储区域.md",
+    "Modern CPP/vector的实现.md",
+    "Modern CPP/Type Casting.md",
+    "Modern CPP/std_variant.md",
+    "Modern CPP/std_optional.md",
+    "Modern CPP/std_function.md",
+    "Modern CPP/static关键字.md",
+    "Modern CPP/sizeof().md",
+    "Modern CPP/const关键字.md",
+    "Modern CPP/explicit关键字.md",
+    "Modern CPP/Parallel101 part.1 学现代 C++ 从 CMake 学起.md",
+    "Pasted image 20260922101208.png",
+    "Project/QGIS Project",
+    "Project/ECDIS",
+    "Project",
+    "GDAL",
     "_assets/function_call_stack.png",
     "Modern CPP/memory_model.png",
-    "Project",
     "GIS",
     "Users/akatsuki/Desktop",
     "Users/akatsuki",
     "Users",
     "Generative Software Engineering",
     "Clippings",
-    "Compiler",
     "Pasted image 20260928140304.png",
-    "ARM",
     "Pasted image 20260917144005.png",
     "image.png",
     "vs-qt-tool.png",

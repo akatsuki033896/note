@@ -1,10 +1,11 @@
 {
-  "theme": "obsidian",
+  "theme": "moonstone",
   "textFontFamily": "serif",
   "monospaceFontFamily": "BlexMono Nerd Font",
   "baseFontSize": 18,
   "cssTheme": "",
   "enabledCssSnippets": [
     "callout"
-  ]
+  ],
+  "showRibbon": true
 }

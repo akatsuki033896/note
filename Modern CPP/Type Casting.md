@@ -1,3 +1,7 @@
+---
+tags:
+  - Parallel101
+---
 
 旧的转型(C 的强制类型转换)
 
@@ -72,7 +76,7 @@ void* ptr = WidgetManager::getWidgetA(); // compile error
 WidgetA* wdt = static_cast<WidgetA*>(WidgetManager::getWidgetA()); // ok
 ```
 
-有一个重要的前提是使用 `static_cast<WidgetA*>` 时必须已经确定函数 `getWidgetA()` 虽然声明上返回 `void*`，实则返回的变量是 `WidgetA*` 类型，这个原则适用于所有 `static_cast` 转换。
+有一个重要的前提是使用 `static_cast<WidgetA*>` 时必须已经确定函数 `getWidgetA()` 虽然声明上返回 `void*`，实则返回的变量是 `WidgetA*` 类#型，这个原则适用于所有 `static_cast` 转换。
 
 ### 派生
 

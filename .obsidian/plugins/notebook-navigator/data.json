@@ -16,55 +16,30 @@
       "shortcuts": [],
       "navRainbow": {
         "mode": "none",
-        "balanceHueLuminance": true,
-        "separateThemeColors": false,
+        "intensity": 100,
         "shortcuts": {
-          "enabled": false,
-          "firstColor": "#ef4444",
-          "lastColor": "#8b5cf6",
-          "darkFirstColor": "#fb7185",
-          "darkLastColor": "#c084fc",
-          "transitionStyle": "rgb"
+          "theme": "none"
         },
         "recent": {
-          "enabled": false,
-          "firstColor": "#ef4444",
-          "lastColor": "#8b5cf6",
-          "darkFirstColor": "#fb7185",
-          "darkLastColor": "#c084fc",
-          "transitionStyle": "rgb"
+          "theme": "none"
         },
         "folders": {
-          "enabled": true,
-          "firstColor": "#ef4444",
-          "lastColor": "#8b5cf6",
-          "darkFirstColor": "#fb7185",
-          "darkLastColor": "#c084fc",
-          "transitionStyle": "hue",
+          "theme": "rainbow",
           "scope": "root"
         },
         "tags": {
-          "enabled": false,
-          "firstColor": "#ef4444",
-          "lastColor": "#8b5cf6",
-          "darkFirstColor": "#fb7185",
-          "darkLastColor": "#c084fc",
-          "transitionStyle": "hue",
+          "theme": "none",
           "scope": "root"
         },
         "properties": {
-          "enabled": false,
-          "firstColor": "#ef4444",
-          "lastColor": "#8b5cf6",
-          "darkFirstColor": "#fb7185",
-          "darkLastColor": "#c084fc",
-          "transitionStyle": "hue",
+          "theme": "none",
           "scope": "root"
         }
       }
     }
   ],
   "vaultProfile": "default",
+  "navRainbowThemes": [],
   "vaultTitle": "navigation",
   "syncModes": {
     "vaultProfile": "synced",
@@ -88,6 +63,7 @@
     "calendarPlacement": "synced",
     "calendarLeftPlacement": "synced",
     "calendarWeeksToShow": "synced",
+    "defaultListMode": "synced",
     "compactItemHeight": "synced",
     "compactItemHeightScaleText": "synced",
     "featureImageSize": "synced",
@@ -129,7 +105,7 @@
     "navigation": {
       "toggleDualPane": true,
       "expandCollapse": true,
-      "calendar": true,
+      "calendar": false,
       "hiddenItems": true,
       "rootReorder": true,
       "newFolder": true
@@ -160,6 +136,7 @@
   "externalIconProviders": {},
   "showReleaseNotes": true,
   "checkForUpdatesOnStart": true,
+  "showMarkdownPointBannerAtTop": true,
   "pinNavigationBanner": true,
   "showNoteCount": true,
   "separateNoteCounts": true,
@@ -181,7 +158,6 @@
   "showSectionIcons": true,
   "showShortcuts": true,
   "shortcutBadgeDisplay": "index",
-  "skipAutoScroll": false,
   "showRecentNotes": true,
   "hideRecentNotes": "none",
   "pinRecentNotesWithShortcuts": false,
@@ -200,6 +176,7 @@
   "folderNoteOpenLocation": "current-tab",
   "showNearestFolderNoteInSidebar": true,
   "showTags": true,
+  "tagSource": "all",
   "showTagIcons": true,
   "showAllTagsFolder": true,
   "showUntagged": true,
@@ -207,14 +184,14 @@
   "tagSortOrder": "alpha-asc",
   "inheritTagColors": true,
   "keepEmptyTagsProperty": false,
-  "showProperties": true,
+  "showProperties": false,
   "showPropertyIcons": true,
   "inheritPropertyColors": true,
   "propertySortOrder": "alpha-asc",
   "showAllPropertiesFolder": true,
   "scopePropertiesToCurrentContext": false,
   "defaultListMode": "standard",
-  "includeDescendantNotes": false,
+  "includeDescendantNotes": true,
   "defaultFolderSort": "modified-desc",
   "defaultFolderSortPropertyKey": "",
   "propertySortKey": "",
@@ -248,6 +225,7 @@
   "frontmatterColorField": "color",
   "frontmatterBackgroundField": "background",
   "frontmatterNameField": "",
+  "frontmatterNameFormat": "{{name}}",
   "frontmatterCreatedField": "",
   "frontmatterModifiedField": "",
   "frontmatterDateFormat": "",
@@ -513,7 +491,9 @@
   },
   "customVaultName": "",
   "pinnedNotes": {},
-  "fileIcons": {},
+  "fileIcons": {
+    "Qt Display.md": "app-window-mac"
+  },
   "fileColors": {},
   "fileBackgroundColors": {},
   "folderIcons": {},
@@ -521,18 +501,27 @@
   "folderBackgroundColors": {},
   "folderSortOverrides": {},
   "folderTreeSortOverrides": {},
+  "folderChildOrder": {},
   "folderAppearances": {},
-  "tagIcons": {},
+  "tagIcons": {
+    "gis": "earth"
+  },
   "tagColors": {},
-  "tagBackgroundColors": {},
+  "tagBackgroundColors": {
+    "qtwidget": "#22c55e67",
+    "gis": "#00b1ff4d",
+    "enc": "#006aff4d"
+  },
   "tagSortOverrides": {},
   "tagTreeSortOverrides": {},
+  "tagChildOrder": {},
   "tagAppearances": {},
   "propertyIcons": {},
   "propertyColors": {},
   "propertyBackgroundColors": {},
   "propertySortOverrides": {},
   "propertyTreeSortOverrides": {},
+  "propertyChildOrder": {},
   "propertyAppearances": {},
   "virtualFolderColors": {},
   "virtualFolderBackgroundColors": {},
@@ -559,8 +548,7 @@
     "#404040",
     "#404040"
   ],
-  "lastShownVersion": "3.4.3",
-  "rootFolderOrder": [],
+  "lastShownVersion": "3.5.3",
   "rootTagOrder": [],
   "rootPropertyOrder": []
 }
