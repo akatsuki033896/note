@@ -1,8 +1,6 @@
 [
-  "shiki-highlighter",
-  "obsidian-git",
   "multi-properties",
-  "obsidian-banners",
-  "notebook-navigator",
-  "obsidian-kanban"
+  "obsidian-git",
+  "shiki-highlighter",
+  "notebook-navigator"
 ]
