@@ -1,7 +1,6 @@
 ---
 tags:
   - GIS
-  - SQLite
 ---
 docs(MapBox): https://docs.mapbox.com/help/glossary/mbtiles/
 github: https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md

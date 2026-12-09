@@ -1,7 +1,6 @@
 ---
 tags:
-  - QGIS
-  - Working
+  - Work
 ---
 
 # How to Use

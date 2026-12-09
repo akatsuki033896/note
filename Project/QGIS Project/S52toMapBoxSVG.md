@@ -1,7 +1,6 @@
 ---
 tags:
-  - Working
-  - ENC
+  - Work
 ---
 
 读取 S-52 电子海图显示库以及 S-100 / S-101 符号资源，将其中的点符号、面图案、线样式逐一解析并转换为 DAY / DUSK / NIGHT 三种配色的svg，，并生成可用于 Mapbox / MapLibre / QGIS 渲染的样式资源（s101_style.json）

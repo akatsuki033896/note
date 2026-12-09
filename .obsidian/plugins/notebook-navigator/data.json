@@ -511,12 +511,12 @@
   },
   "tagColors": {
     "enhancement": "#eab308",
-    "gis": "#00b1ff4d"
+    "work": "#417ad8",
+    "research": "#8b5cf6",
+    "gis": "#f43f5e",
+    "parallel101": "#10b981"
   },
-  "tagBackgroundColors": {
-    "qtwidget": "#22c55e67",
-    "enc": "#006aff4d"
-  },
+  "tagBackgroundColors": {},
   "tagSortOverrides": {},
   "tagTreeSortOverrides": {},
   "tagChildOrder": {},

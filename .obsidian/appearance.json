@@ -3,7 +3,7 @@
   "textFontFamily": "思源宋体 CN,serif,Noto Serif JP",
   "monospaceFontFamily": "BlexMono Nerd Font",
   "baseFontSize": 18,
-  "cssTheme": "",
+  "cssTheme": "Minimal",
   "enabledCssSnippets": [
     "callout"
   ],

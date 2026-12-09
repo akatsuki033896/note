@@ -1,7 +1,6 @@
 ---
 tags:
-  - Working
-  - QtWidget
+  - Work
 ---
 ## `QWidget`
 

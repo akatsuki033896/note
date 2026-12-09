@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "1e713cf05253f295",
+        "id": "2309de25a620b362",
         "type": "tabs",
         "children": [
           {
-            "id": "ba5575be81592d2f",
+            "id": "dcd33cde077a2b7a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Project/Mouse Action.md",
+                "file": "Embedded System without OS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Mouse Action"
+              "title": "Embedded System without OS"
             }
           }
         ]
@@ -89,7 +89,8 @@
               "title": "Notebook Navigator"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -186,7 +187,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "GIS/MBTiles.md"
+                "file": "Embedded System without OS.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -222,41 +223,41 @@
       "notebook-navigator:Notebook Navigator": false
     }
   },
-  "active": "a68b22d5ddbcdb8b",
+  "active": "d382d2763bc6362e",
   "lastOpenFiles": [
-    "GIS/MBTiles.md",
-    "Project/Mouse Action.md",
-    "Project/S-421 for JadeECS.md",
-    "Qt Display.md",
-    "GIS/GEOS.md",
-    "GIS/Build GDAL on macOS.md",
-    "Project/QGIS Project/Map Protect Plugins API.md",
-    "Project/QGIS Project/S52toMapBoxSVG.md",
-    "Project/QGIS Project/QGIS-Archieve-README.md",
-    "ARM/ARM Cortex-M structure.md",
-    "ARM/RTOS Introduction.md",
-    "ARM/Embedded System without OS.md",
-    "ARM/ARM working mode.md",
+    "ARM working mode.md",
+    "ARM Cortex-M structure.md",
+    "RTOS Introduction.md",
+    "Head First to Claude Code.md",
+    "Embedded System without OS.md",
     "Git Quick Start.md",
-    "ABI standablility.md",
-    "GIS/Electric Navigation Chart(ENC).md",
-    "Project/QGIS Project/S-52 Vector Symbol Description Language.md",
+    "Modern CPP/C pointer declare.md",
+    "Modern CPP/Parallel101 part.12 从计算机组成原理看 C 语言指针.md",
+    "Parallel101 part.12 从计算机组成原理看 C 语言指针.md",
+    "C pointer declare.md",
+    "链接 part.1：静态链接.md",
+    "Modern CPP/Parallel101 part.1 学现代 C++ 从 CMake 学起.md",
+    "GIS/MBTiles.md",
+    "Modern CPP/面向对象的访问权限和友元.md",
+    "Modern CPP/面向对象导论.md",
     "Modern CPP/设计模式.md",
+    "Modern CPP/函数参数传递.md",
+    "Modern CPP/内存管理八股.md",
     "Modern CPP/内存存储区域.md",
+    "Modern CPP/volatile关键字.md",
     "Modern CPP/vector的实现.md",
-    "Modern CPP/Type Casting.md",
     "Modern CPP/std_variant.md",
     "Modern CPP/std_optional.md",
     "Modern CPP/std_function.md",
-    "Modern CPP/static关键字.md",
-    "Modern CPP/sizeof().md",
+    "Modern CPP/Parallel101 part.21 std_map.md",
+    "Modern CPP/Parallel101 part.15 std_string.md",
+    "Modern CPP/memory_model.png",
     "Pasted image 20260922101208.png",
     "Project/QGIS Project",
     "Project/ECDIS",
     "Project",
     "GDAL",
     "_assets/function_call_stack.png",
-    "Modern CPP/memory_model.png",
     "GIS",
     "Users/akatsuki/Desktop",
     "Users/akatsuki",
