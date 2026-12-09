@@ -84,16 +84,39 @@ Reference: http://cntchen.github.io/2016/05/09/%E5%9B%BD%E5%86%85%E4%B8%BB%E8%A6
 
 docs(MVT): https://github.com/mapbox/vector-tile-spec?utm_source=chatgpt.com
 
-## 使用视图引用冗余的图像
+MBTiles 的数据库结构
+
+```mermaid
+flowchart TD
+    A["MBTiles SQLite Database"]
+    A --> B["metadata"]
+    A --> C["tiles"]
+    C --> D["zoom_level"]
+    C --> E["tile_column"]
+    C --> F["tile_row"]
+    C --> G["tile_data BLOB"]
+    D --> H["瓦片坐标索引"]
+    E --> H
+    F --> H
+    G --> I["瓦片二进制数据"]
+```
+
+```mermaid
+erDiagram
+    metadata {
+        TEXT name
+        TEXT value
+    }
+    tiles {
+        INTEGER zoom_level
+        INTEGER tile_column
+        INTEGER tile_row
+        BLOB tile_data
+    }
+    metadata ||--o{ tiles : "describe tiles"
+```
+
+## MBTiles 存储效率
 
 地图覆盖大面积的纯蓝色像海洋或空的土地，造成成千上万的重复、冗余的瓦片数据，例如 `4/2/8` 的瓦片在太平洋中间可能看起来就是一张蓝色图片。以及16级可能存在数以百万计的蓝色图片，他们都完全一样。
 
-MBTiles通过数据库视图使用这些冗余瓦片数据可以减少占用的空间，而不是一个单一的、文字表。MBTiles实现者经常把瓦片表分成两种:一个用来存储原始图像和一个存储瓷砖坐标对应那些图片:
-
-![](http://www.bigemap.com/upload/images/20150802/1438506763400884.png)
- 
- 瓦片的表是这两个表的视图,允许成千上万的瓷砖坐标参考相同的图像大字段：
-
-![](http://www.bigemap.com/upload/images/20150802/1438506807278200.png)
-
-使用这种技术，MBTiles可以比普通文件系统存储更有效率  —有时提高60%或更多
