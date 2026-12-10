@@ -1,6 +1,7 @@
 ---
 tags:
   - Work
+  - Refactor
 ---
 ## Files
 
@@ -10,76 +11,157 @@ tags:
 
 ## Mouse Status
 
-| 分类          | 状态                                                                                                                     |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 浏览          | `xnMOUSE_VIEW`（正常浏览）、`xnMOUSE_NORMAL`、`xnMOUSE_UNVALID`（海图边缘无效）                                                        |
-| 视图操作        | `xnMOUSE_ZOOM_PART`（局部放大）                                                                                              |
-| 活动距标圈/电子范围线 | `xnMOUSE_VRMEBL_FREE`（任意点为中心）、`xnMOUSE_VRMEBL_FIXED`（本船为中心）、`xnMOUSE_VRMEBL_FREE_EDIT`、`xnMOUSE_VRMEBL_FIXED_EDIT`（编辑） |
-| 测量/查询       | `xnMOUSE_QUICK_MEASURE`（快速测量）、`xnMOUSE_OBJ_QUERY`（物标查询）                                                                |
-| 航线          | `xnMOUSE_ROUTE_DESIGN`（设计）、`xnMOUSE_ROUTE_EDIT`（编辑航点）、`xnMOUSE_ROUTE_DELETE_WP`（删除航点）                                  |
-| 边缘跳转        | `xnMOUSE_GOTO_UP/DOWN/LEFT/RIGHT` 及 4 个斜角 `LEFT_UP/LEFT_DOWN/RIGHT_UP/RIGHT_DOWN`（共 8 个）                               |
-| 本船          | `xnMOUSE_MOVE_SHIP`（移动本船位置）                                                                                            |
-| 定位          | `xnMOUSE_LOP`（LOP 定位）、`xnMOUSE_SELECT_LOP`（选择 LOP 定位线）                                                                 |
-| 手动更新        | `xnMOUSE_MANUAL_ADD/MOVE/DELETE/MODIFY`（添加/移动/删除/修正，共 4 个）                                                             |
-| 船员备注/物标     | `xnMOUSE_MARNOTE_ADD`、`xnMOUSE_MARFEA_ADDPOINT/LINE/AREA/CIRCLE`（添加点/线/区域/圆，共 4 个）                                     |
-| 海图拾取        | `xnMOUSE_CHART_PICK`（水位实时预览/水深水位/表层流）、`xnMOUSE_CONTROL_POINT_PICK`（拾取 UKC 控制点）                                         |
+| 状态                                            | 说明（头文件注释）          | Push（压栈）                                                                                                                                       | Pop / 结束                                                                                                                                                                | 读状态 / 其它关联                                                                   |
+| --------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `xnMOUSE_VIEW`                                | 正常浏览               | 无窗口 Push；`xnCanvas` 空栈/Clear/Pop 后补入                                                                                                           | —                                                                                                                                                                       | `xnToolBarWidget`、`xnMouseAction` 等作默认态判断                                    |
+| `xnMOUSE_NORMAL`                              | （无注释）              | 无                                                                                                                                              | 无                                                                                                                                                                       | 遗留枚举，仓库内无引用                                                                  |
+| `xnMOUSE_ZOOM_PART`                           | 局部放大               | 无                                                                                                                                              | 无                                                                                                                                                                       | 遗留枚举，仓库内无引用                                                                  |
+| `xnMOUSE_VRMEBL_FIXED`                        | EBL/VRM，本船中心       | `xnToolBarWidget`                                                                                                                              | `xnMouseAction`                                                                                                                                                         | `xnChartActionBar`（`MouseStatusChanged`）                                     |
+| `xnMOUSE_VRMEBL_FREE`                         | EBL/VRM，任意点        | `xnToolBarWidget`                                                                                                                              | `xnMouseAction`                                                                                                                                                         | 同上                                                                           |
+| `xnMOUSE_VRMEBL_FIXED_EDIT`                   | 编辑 EBL/VRM（本船中心）   | `xnVRMEBLPanel`                                                                                                                                | `xnMouseAction`                                                                                                                                                         | `xnChartActionBar`                                                           |
+| `xnMOUSE_VRMEBL_FREE_EDIT`                    | 编辑 EBL/VRM（任意点）    | `xnVRMEBLPanel`                                                                                                                                | `xnMouseAction`                                                                                                                                                         | 同上                                                                           |
+| `xnMOUSE_QUICK_MEASURE`                       | 快速测量               | `xnToolBarWidget`                                                                                                                              | `xnMouseAction`                                                                                                                                                         | `xnChartActionBar`                                                           |
+| `xnMOUSE_ROUTE_DESIGN`                        | 航线设计               | `xnVoyagePlannerWidget`                                                                                                                        | `xnMouseAction`                                                                                                                                                         | `xnChartActionBar`；`xnVoyagePlannerWidget` 读状态校验                             |
+| `xnMOUSE_ROUTE_EDIT`                          | 航线编辑航点             | `xnVoyagePlannerWidget`                                                                                                                        | `xnMouseAction`                                                                                                                                                         | `xnChartActionBar`                                                           |
+| `xnMOUSE_ROUTE_DELETE_WP`                     | 航线删除航点             | `xnVoyagePlannerWidget`                                                                                                                        | `xnMouseAction`                                                                                                                                                         | —                                                                            |
+| `xnMOUSE_OBJ_QUERY`                           | 物标查询               | 无                                                                                                                                              | 无                                                                                                                                                                       | 仅 `xnCanvas::PerformMouseAction` 空 `case`；物标查询走 `xnObjectQueryWidget` 弹窗，未压栈 |
+| `xnMOUSE_UNVALID`                             | 海图边缘无效             | 无                                                                                                                                              | 无                                                                                                                                                                       | 遗留枚举，仓库内无引用                                                                  |
+| `xnMOUSE_GOTO_UP` … `xnMOUSE_GOTO_RIGHT_DOWN` | 边缘跳转（8 向）          | 无                                                                                                                                              | 无                                                                                                                                                                       | 遗留枚举（注释要求与光标数组顺序对应），仓库内无引用                                                   |
+| `xnMOUSE_MOVE_SHIP`                           | 移动本船               | `xnToolBarWidget`（`XN_ENABLE_SHIFT_OWN_SHIP`）                                                                                                  | `xnMouseAction`                                                                                                                                                         | —                                                                            |
+| `xnMOUSE_LOP`                                 | LOP 定位             | `xnLOPPanel`（面板显示时）                                                                                                                            | `xnLOPPanel`（`hideEvent`）                                                                                                                                               | `xnToolBarWidget` 工具栏逻辑中对 LOP 特殊放行                                           |
+| `xnMOUSE_SELECT_LOP`                          | 选择 LOP 线           | `xnLOPPanel`（>3 条线选手动选线）                                                                                                                       | `xnLOPPanel`                                                                                                                                                            | `xnMouseAction` 分发                                                           |
+| `xnMOUSE_MANUAL_ADD`                          | 手动更新-添加            | `xnManualUpdatesWidget`                                                                                                                        | `xnMouseAction`；`EndManualUpdates()`                                                                                                                                    | 本窗 `OperateBtnEnable`；`xnLayerQueryWidget` / `xnObjectQueryWidget` 读状态禁操作    |
+| `xnMOUSE_MANUAL_MOVE`                         | 手动更新-移动            | `xnManualUpdatesWidget`（含列表双击路径）                                                                                                               | `xnMouseAction`；`EndManualUpdates()`                                                                                                                                    | 同上                                                                           |
+| `xnMOUSE_MANUAL_DELETE`                       | 手动更新-删除            | `xnManualUpdatesWidget`                                                                                                                        | `xnMouseAction`；`EndManualUpdates()`                                                                                                                                    | 同上                                                                           |
+| `xnMOUSE_MANUAL_MODIFY`                       | 手动更新-修正            | `xnManualUpdatesWidget`                                                                                                                        | `xnMouseAction`；`EndManualUpdates()`                                                                                                                                    | 同上                                                                           |
+| `xnMOUSE_MARNOTE_ADD`                         | 添加船员备注             | `xnMarinersNoteWidget`                                                                                                                         | `xnMouseAction`                                                                                                                                                         | —                                                                            |
+| `xnMOUSE_MARFEA_ADDPOINT`                     | 船员物标-点             | `xnMarinersFeatureWidget`                                                                                                                      | `xnMouseAction`                                                                                                                                                         | `xnChartActionBar`                                                           |
+| `xnMOUSE_MARFEA_ADDLINE`                      | 船员物标-线             | `xnMarinersFeatureWidget`                                                                                                                      | `xnMouseAction`                                                                                                                                                         | 同上                                                                           |
+| `xnMOUSE_MARFEA_ADDAREA`                      | 船员物标-区域            | `xnMarinersFeatureWidget`                                                                                                                      | `xnMouseAction`                                                                                                                                                         | 同上                                                                           |
+| `xnMOUSE_MARFEA_ADDCIRCLE`                    | 船员物标-圆             | `xnMarinersFeatureWidget`                                                                                                                      | `xnMouseAction`                                                                                                                                                         | 同上                                                                           |
+| `xnMOUSE_CHART_PICK`                          | 海图拾取（水深/水位预览/表层流等） | `xnWaterDepthWidget`  <br>`xnWaterLevelPreviewWidget`（`SigRequestChartPick`）  <br>`xnToolBarWidget::StartWaterLevelPick`（当前仓库内无其它调用方，属工具栏 API） | `xnWaterDepthWidget::ExitPickMode`  <br>`xnWaterLevelPreviewWidget`（`SigExitChartPick`）  <br>`xnToolBarWidget::StopWaterLevelPick`  <br>`xnMouseAction`（左/右键拾取结束也会 Pop） | 多窗共用同一状态值；`GetPickTarget` 决定回调投递对象（重构文档已说明）                                  |
+| `xnMOUSE_CONTROL_POINT_PICK`                  | 拾取控制点（UKC）         | `xnUKCCalculateWidget::EnableCPPicked`                                                                                                         | `xnUKCCalculateWidget::CleanCPPicked`                                                                                                                                   | `xnMouseAction`（持久拾取，右键/离画布默认不退出）                                            |
 
 ### 存储方式
 
-`vector<int> m_mouseStatus` 按栈使用
+`std::vector<xnMouseStatusEntry> m_mouseStatus` 按栈使用（栈底 → 栈顶）。条目为三字段数据类（`Action/xnMouseStatus.h`）：
 
-- `GetMouseStatus()`：返回栈顶（`back()`），栈空返回 `xnMOUSE_VIEW`。
-- `PushMouseStatus(status)`：先在栈里查找同值项，找到则**删掉旧项**再压栈顶（同值去重 + 移到栈顶）；非 VIEW 状态附带 `xnOwnShipCenterCtr::Block()`；发 `MouseStatusChanged`。
-- `PopMouseStatus()`：`pop_back()`；空栈补一个 VIEW；栈顶回到 VIEW 时 `Unblock()`；发信号。
-- `RemoveMouseStatus(status)`：按值删除**第一个**匹配项（不管是否栈顶），空则补 VIEW；发信号。
-- `ClearMouseStatus()`：清空后压回 VIEW。
+| 字段 | 含义 |
+|------|------|
+| `status` | `xnMouseStatus`（`int`） |
+| `owner` | 压栈窗口指针（借用）；兼容层 `PushMouseStatus(int)` 等价 `owner == nullptr` |
+| `stackFlags` | 栈顶手势契约（`int` 位标志）；为 `0` 时 Push 自动填入 `xnMouseStatusStackFlagsFor(status)` |
 
-### Fix
+策略集中在 `Action/xnMouseStatus.cpp`：`makeXnMouseStatusEntry(status, owner)` 构造条目；`LOP` / `CHART_PICK` 带 `RightUpRetain`；`CONTROL_POINT_PICK` 另含 `LeaveCanvasRetain` 与 `PopRequiresOwner`。
 
-按 skill 风格修订后的设计（Qt 类保留 Qt 惯例，新增类型遵循 skill）：
+**栈 API（`xnCanvas`）**
 
-**1. 状态强类型化**
+- `GetMouseStatus()`：栈顶 `status`；空栈等价 `xnMOUSE_VIEW`。
+- `TopMouseStatusEntry()`：栈顶整条目；空栈 `nullptr`。
+- `PushMouseStatus(int)`：兼容层 → `makeXnMouseStatusEntry(status, nullptr)`。
+- `PushMouseStatus(entry)`：按 **`(status, owner)`** 去重（删旧项）再压栈顶；不同 owner 的同 status 可并存。
+- `PopMouseStatus()`：弹栈顶；栈顶带 `PopRequiresOwner` 时 Debug 断言且不弹。
+- `PopMouseStatus(void *owner)`：仅栈顶 `owner` 匹配时弹出（否则 `Q_ASSERT`）。
+- `RemoveMouseStatus(int)`：按 **status 值** 删第一个匹配项（与 owner 无关）；空栈补 VIEW。
+- `ClearMouseStatus()`：清空后压回 VIEW 条目。
+- 凡改动栈：`UpdateOwnShipCenterBlock()`（栈顶非 VIEW → Block 本船中心，否则 Unblock）+ `MouseStatusChanged(int)`。
 
-```cpp
-enum class xnMouseStatus : std::uint8_t { kView, kZoomPart, kVrmEblFree, /*...*/ };
+**动作层读栈**
+
+- 事件分发仍用 `GetMouseStatus()` → `xnMouseAction` 各 `OnXxx` 分支。
+- `OnRightUp` / `OnLeaving` 等读 **`TopMouseStatusEntry()->stackFlags`**（如 `RightUpRetain`、`LeaveCanvasRetain`），不再用 `GetPickTarget()` 推断是否 Pop。
+
+### 原有问题
+
+| 问题                                      | 影响                               |
+| --------------------------------------- | -------------------------------- |
+| 栈元素仅为 `int`，Push 按值去重、Remove 按值删中间项     | Push/Pop 配对被破坏                   |
+| 同一状态被多窗口共用（如 `xnMOUSE_CHART_PICK`）      | 一方 Pop 会误删他人状态                   |
+| 无属主，Pop 只能盲弹栈顶                          | 全靠人工保证配对                         |
+| `RemoveMouseStatus` 弹空补 VIEW 时未 Unblock | 本船中心控制 Block/Unblock 不对称（存量 bug） |
+
+场景：水文信息窗口进入海图拾取状态后，打开航线计划窗口进入新建航线状态，无法正常结束航线创建。
+解决方案：需要记忆上一次水文信息拾取状态，等新建航线状态结束后，恢复水文拾取状态。
+
+### 现有架构
+
+```mermaid
+flowchart TB
+  subgraph widgets["各 Widget / Panel"]
+    W1["makeXnMouseStatusEntry + Push\n或 PushMouseStatus(int)"]
+    W2["PopMouseStatus(owner)\n或 PopMouseStatus()"]
+  end
+
+  subgraph policy["Action/xnMouseStatus.cpp"]
+    PF["xnMouseStatusStackFlagsFor(status)"]
+    MK["makeXnMouseStatusEntry"]
+    PF --> MK
+  end
+
+  subgraph canvas["xnCanvas"]
+    API["Push / Pop / Remove / Clear"]
+    stack["vector xnMouseStatusEntry\nstatus · owner · stackFlags"]
+    TOP["TopMouseStatusEntry()"]
+    GET["GetMouseStatus() → status"]
+    BLOCK["UpdateOwnShipCenterBlock"]
+    API --> stack
+    stack --> TOP
+    stack --> GET
+    API --> BLOCK
+  end
+
+  subgraph action["xnMouseAction"]
+    PERF["PerformMouseAction\n按 GetMouseStatus 分发"]
+    RU["OnRightUp / OnLeaving\n读栈顶 stackFlags"]
+  end
+
+  subgraph ui["联动"]
+    BAR["xnChartActionBar\nMouseStatusChanged"]
+    PICK["CHART_PICK 回调\nGetPickTarget 等"]
+  end
+
+  W1 --> MK
+  MK --> API
+  W1 --> API
+  W2 --> API
+  GET --> PERF
+  TOP --> RU
+  PERF --> PICK
+  API --> BAR
 ```
 
-`enum class` + 显式底层类型，堵死裸 int 混用（现在 API 全是 `const int&`，任何 int 都能塞进来）。存量调用点用机械替换迁移，信号 `MouseStatusChanged` 参数随之改类型。
+### Planner
 
-**2. 栈条目 = 数据类（纯 struct，无逻辑）**
+鼠标状态可以分为海图浏览 / 非海图浏览
 
-```cpp
-struct MouseStatusEntry {
-    xnMouseStatus status{};
-    void *owner{};   // 借用指针，属主窗口拥有它
-};
+| 模块                          | 负责的状态                                                             |
+| --------------------------- | ----------------------------------------------------------------- |
+| `xnToolBarWidget`           | `MOVE_SHIP`、`QUICK_MEASURE`、`VRMEBL_FIXED/FREE`、`CHART_PICK`（API） |
+| `xnVoyagePlannerWidget`     | `ROUTE_DESIGN`、`ROUTE_EDIT`、`ROUTE_DELETE_WP`                     |
+| `xnVRMEBLPanel`             | `VRMEBL_*_EDIT`                                                   |
+| `xnLOPPanel`                | `LOP`、`SELECT_LOP`                                                |
+| `xnManualUpdatesWidget`     | `MANUAL_ADD/MOVE/DELETE/MODIFY`                                   |
+| `xnMarinersFeatureWidget`   | `MARFEA_ADD*` 四类                                                  |
+| `xnMarinersNoteWidget`      | `MARNOTE_ADD`                                                     |
+| `xnWaterDepthWidget`        | `CHART_PICK`                                                      |
+| `xnWaterLevelPreviewWidget` | `CHART_PICK`（经信号）                                                 |
+| `xnUKCCalculateWidget`      | `CONTROL_POINT_PICK`                                              |
+
+先从不会影响别的功能的状态开始重构，只要本窗 Push/Pop 成对，中途大规模返工的风险很低。
+
+- [x] UKC控制点拾取：`xnUKCCalculateWidget::EnableCPPicked`
+- [ ] 海图拾取：`xnWaterDepthWidget` ，`xnWaterLevelPreviewWidget`
+- [ ] 添加4种物标：`xnMarinersFeatureWidget`
+- [ ] 4种手动更新：`xnManualUpdatesWidget`
+- [ ] 添加船员备注：`xnMarinersNoteWidget`
+- [ ] LOP：`xnLOPPanel`
+- [ ] 3种航线航点编辑：`xnVoyagePlannerWidget`
+- [ ] EBL/VRM：`xnToolBarWidget`，`xnVRMEBLPanel`
+- [ ] 物标查询
+- [ ] 海图浏览
+
+### Compile
+
+```sh
+msbuild ECDIS.vcxproj /p:Configuration=Release /p:Platform=x64 /m /v:m
 ```
-
-公开字段、聚合初始化、无 getter/setter。
-
-**3. xnCanvas 的栈与 API（Qt 成员保留 `m_`，按 skill 收紧签名）**
-
-```cpp
-std::vector<MouseStatusEntry> m_mouseStatus;   // 保持 vector，不用 std::stack
-
-xnMouseStatus GetMouseStatus() const;                      // 栈顶，空则 kView
-void PushMouseStatus(MouseStatusEntry const &entry);       // 直接压栈，不去重
-bool PopMouseStatus(void *owner_);                         // 栈顶且 owner 匹配才弹
-void RemoveAllOfOwner(void *owner_);                       // 窗口关闭兜底清理
-auto FindMouseStatus(xnMouseStatus status) const
-    -> std::optional<std::size_t>;                         // 替代 -1 哨兵
-```
-
-- 去 Pop 的值语义配对问题：状态可嵌套，Pop 按属主；不匹配时 `assert` + 返回 false。
-- `bool PopMouseStatus` 属“命令失败”场景，skill 允许的 bool fallback；查询类返回值一律不用哨兵。
-
-**4. 副作用收口**
-
-Push/Pop/Remove 三条路径末尾都调同一个私有 `UpdateOwnShipCenterBlock()`（栈顶非 VIEW 则 Block，否则 Unblock），消除现存的 Remove 路径不对称 bug。
-
-**5. 拆掉两处线性增长成本**
-
-- 光标不再靠“枚举顺序 ↔ 数组顺序”隐式对应，改成一个 `CursorForStatus(xnMouseStatus)` switch，一处定义。
-- `IsChartEditingStatus` 的白名单 switch 集中在一处即可（闭集、无多态需求，按 skill 的 pragmatics 不上 State 类）。
-
-一句话：`enum class` 强类型 + 带 owner 的纯数据条目 + 按属主配对的严格 LIFO + 单一副作用收口点；容器仍是 `vector`，不加虚函数、不做过度抽象。
