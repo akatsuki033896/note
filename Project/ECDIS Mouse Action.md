@@ -46,11 +46,12 @@ tags:
 
 `std::vector<xnMouseStatusEntry> m_mouseStatus` 按栈使用（栈底 → 栈顶）。条目为三字段数据类（`Action/xnMouseStatus.h`）：
 
-| 字段 | 含义 |
-|------|------|
-| `status` | `xnMouseStatus`（`int`） |
-| `owner` | 压栈窗口指针（借用）；兼容层 `PushMouseStatus(int)` 等价 `owner == nullptr` |
+| 字段           | 含义                                                                       |
+| ------------ | ------------------------------------------------------------------------ |
+| `status`     | `xnMouseStatus`（`int`）                                                   |
+| `owner`      | 压栈窗口指针（借用）；兼容层 `PushMouseStatus(int)` 等价 `owner == nullptr`              |
 | `stackFlags` | 栈顶手势契约（`int` 位标志）；为 `0` 时 Push 自动填入 `xnMouseStatusStackFlagsFor(status)` |
+|              |                                                                          |
 
 策略集中在 `Action/xnMouseStatus.cpp`：`makeXnMouseStatusEntry(status, owner)` 构造条目；`LOP` / `CHART_PICK` 带 `RightUpRetain`；`CONTROL_POINT_PICK` 另含 `LeaveCanvasRetain` 与 `PopRequiresOwner`。
 
@@ -130,6 +131,35 @@ flowchart TB
   API --> BAR
 ```
 
+### Examples
+
+UKC拾取
+
+```cpp
+void xnUKCCalculateWidget::pushOwnedControlPointPick(xnCanvas *canvas)
+{
+    canvas->PushMouseStatus(makeXnMouseStatusEntry(xnMOUSE_CONTROL_POINT_PICK, this));
+}
+
+void xnUKCCalculateWidget::popOwnedControlPointPick(xnCanvas *canvas)
+{
+    canvas->PopMouseStatus(this);
+}
+
+void xnUKCCalculateWidget::EnableCPPicked(ControlPointResults cps)
+{
+    xnCanvas *canvas = GetCurrentCanvas();
+    // ...
+    pushOwnedControlPointPick(canvas);
+}
+
+void xnUKCCalculateWidget::CleanCPPicked()
+{
+    // clear CP results
+    popOwnedControlPointPick(GetCurrentCanvas());
+}
+```
+
 ### Planner
 
 鼠标状态可以分为海图浏览 / 非海图浏览
@@ -150,7 +180,7 @@ flowchart TB
 先从不会影响别的功能的状态开始重构，只要本窗 Push/Pop 成对，中途大规模返工的风险很低。
 
 - [x] UKC控制点拾取：`xnUKCCalculateWidget::EnableCPPicked`
-- [ ] 海图拾取：`xnWaterDepthWidget` ，`xnWaterLevelPreviewWidget`
+- [x] 海图拾取：`xnWaterDepthWidget` ，`xnWaterLevelPreviewWidget`
 - [ ] 添加4种物标：`xnMarinersFeatureWidget`
 - [ ] 4种手动更新：`xnManualUpdatesWidget`
 - [ ] 添加船员备注：`xnMarinersNoteWidget`
