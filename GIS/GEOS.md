@@ -101,11 +101,7 @@ const GeometryFactory* gf = geos::geom::GeometryFactory::getDefaultInstance();
 auto point = gf->createPoint(coord);
 ```
 
-`getDefaultInstance()` 调用默认构造函数获取全局的工厂单例，整个程序都默认使用这个单例，不可以自己 `delete`。适合只需要使用默认工厂、不需要自己管理工厂生命周期的情况
-
-![[Pasted image 20260922101208.png]]
-
-创建一个工厂，然后使用它来创建各种要素。
+`getDefaultInstance()` 调用默认构造函数获取全局的工厂单例，整个程序都默认使用这个单例，不可以自己 `delete`。适合只需要使用默认工厂、不需要自己管理工厂生命周期的情况，创建一个工厂，然后使用它来创建各种要素。
 #### `GeometryFactory::create()`：创建一个工厂
 
 ```cpp

@@ -6,6 +6,8 @@ description: CMake 入门
 tags:
   - Parallel101
 ---
+![](https://picgocloud.com/m/j08fdx9a/5c54ed5a-624f-4954-a630-de10d9877b6f.png)
+
 ## What is CMake
 
 CMake **是一个跨平台的构建系统生成器(Build System Generator)**，它使用 `CMakeLists.txt` 文件来描述项目的构建过程。CMake 可以生成适用于不同平台和编译器的构建文件，如 Makefile、Visual Studio 工程文件等，简化了跨平台开发的复杂性。
