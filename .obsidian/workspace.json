@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DE-9IM.md",
+                "file": "Type Rich API.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "DE-9IM"
+              "title": "Type Rich API"
             }
           }
         ]
@@ -171,7 +171,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Project/QGIS Project/S52toMapBoxSVG.md",
+                "file": "Type Rich API.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -186,7 +186,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Embedded System without OS.md"
+                "file": "Type Rich API.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -222,18 +222,26 @@
       "notebook-navigator:Notebook Navigator": false
     }
   },
-  "active": "3d2a4d8d53959958",
+  "active": "d382d2763bc6362e",
   "lastOpenFiles": [
+    "Untitled.md",
+    "S-164_2.0.0_数据集测试验证表.md",
+    "S-164_2.0.0_数据集测试验证表.md.new",
+    "Type Rich API.md",
+    "Embedded System without OS.md",
+    "S-164_2.0.0_数据集测试验证表.markdown",
+    "Qt Display.md",
+    "Project/S-421 for JadeECS.md",
+    "Reading Stack When Debugging.md",
+    "DE-9IM.md",
     "Pasted image 20261213233123.png",
     "Pasted image 20261213183644.png",
     "Pasted image 20261213182357.png",
     "Pasted image 20261213173840.png",
-    "DE-9IM.md",
     "GIS/MBTiles.md",
     "GIS/GEOS.md",
     "GIS/Electric Navigation Chart(ENC).md",
     "Project/ECDIS Mouse Action.md",
-    "Qt Display.md",
     "Modern CPP/Parallel101 part.1 学现代 C++ 从 CMake 学起.md",
     "Single_Source_Build.png",
     "GIS/Build GDAL on macOS.md",
@@ -242,19 +250,13 @@
     "Head First to Claude Code.md",
     "Clippings/使用智能体编码的最佳实践.md",
     "Clippings",
-    "Project/S-421 for JadeECS.md",
     "Project/S-421 for JadeECS (Introduction).md",
     "Project/S-421 for JadeECS (Interview Questions).md",
     "ARM Cortex-M structure.md",
-    "Embedded System without OS.md",
     "ARM working mode.md",
     "RTOS Introduction.md",
     "Modern CPP/C pointer declare.md",
     "Modern CPP/Parallel101 part.12 从计算机组成原理看 C 语言指针.md",
-    "Parallel101 part.12 从计算机组成原理看 C 语言指针.md",
-    "C pointer declare.md",
-    "静态链接.md",
-    "Modern CPP/面向对象的访问权限和友元.md",
     "Modern CPP/memory_model.png",
     "Pasted image 20260922101208.png",
     "Project/QGIS Project",
@@ -265,10 +267,7 @@
     "GIS",
     "Users/akatsuki/Desktop",
     "Users/akatsuki",
-    "Users",
-    "Generative Software Engineering",
     "Pasted image 20260928140304.png",
-    "Pasted image 20260917144005.png",
-    "image.png"
+    "Pasted image 20260917144005.png"
   ]
 }
