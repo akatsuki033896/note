@@ -514,7 +514,8 @@
     "work": "#417ad8",
     "research": "#8b5cf6",
     "gis": "#f43f5e",
-    "parallel101": "#10b981"
+    "parallel101": "#10b981",
+    "bug": "#ef4444"
   },
   "tagBackgroundColors": {},
   "tagSortOverrides": {},
