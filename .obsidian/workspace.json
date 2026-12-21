@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "986b2e0bb2c9f94c",
+        "id": "fc4500c063241754",
         "type": "tabs",
         "children": [
           {
-            "id": "2f0f2d8f62cfae66",
+            "id": "974f24cab49cb2fc",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "S-164 BugFix.md",
+                "file": "欧氏距离在 GIS 空间分析的应用.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "S-164 BugFix"
+              "title": "欧氏距离在 GIS 空间分析的应用"
             }
           }
         ]
@@ -172,7 +172,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Type Rich API.md",
+                "file": "欧氏距离在 GIS 空间分析的应用.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -204,11 +204,11 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 270.5538330078125
+    "width": 266.79296875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -220,34 +220,40 @@
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
       "obsidian-git:Open Git source control": false,
-      "notebook-navigator:Notebook Navigator": false
+      "notebook-navigator:Notebook Navigator": false,
+      "vtable:转换为 vtable": false
     }
   },
-  "active": "2f0f2d8f62cfae66",
+  "active": "974f24cab49cb2fc",
   "lastOpenFiles": [
-    "S-164_2.0.0_数据集测试验证表.md",
+    "GIS/GEOS.md",
+    "欧氏距离在 GIS 空间分析的应用.md",
+    "Clippings/LearnOpenGL学习笔记.md",
+    "Pasted image 20261216134417.png",
+    "Project/S-421 for JadeECS.md",
+    "DE-9IM.md",
+    "Pasted image 20261213173840.png",
+    "Pasted image 20261219223703.png",
+    "GIS/MBTiles.md",
+    "Screenshot 2026-12-16 at 00.09.24.png",
+    "Pasted image 20261213182357.png",
+    "Pasted image 20261213183644.png",
+    "Pasted image 20261213233123.png",
+    "Pasted image 20261219185606.png",
     "Tasks.md",
+    "S-164_2.0.0_数据集测试验证表.md",
+    "S-164 BugFix.md",
     "S-164 Test Guide.md",
     "Type Rich API.md",
-    "S-164 BugFix.md",
     "Modern CPP/Effective C++ TLDR;.md",
     "Project/ECDIS Mouse Action.md",
-    "Pasted image 20261216134417.png",
-    "Pasted image 20261213233123.png",
-    "Pasted image 20261213183644.png",
-    "Pasted image 20261213182357.png",
-    "Pasted image 20261213173840.png",
     "GsChartManage-S101数据库海图信息查询.md",
     "RTOS Introduction.md",
     "S-164_2.0.0_数据集测试验证表.md.new",
     "Embedded System without OS.md",
     "S-164_2.0.0_数据集测试验证表.markdown",
     "Qt Display.md",
-    "Project/S-421 for JadeECS.md",
     "Reading Stack When Debugging.md",
-    "DE-9IM.md",
-    "GIS/MBTiles.md",
-    "GIS/GEOS.md",
     "GIS/Electric Navigation Chart(ENC).md",
     "Modern CPP/Parallel101 part.1 学现代 C++ 从 CMake 学起.md",
     "Single_Source_Build.png",
@@ -257,19 +263,13 @@
     "Head First to Claude Code.md",
     "Clippings/使用智能体编码的最佳实践.md",
     "Clippings",
-    "Project/S-421 for JadeECS (Introduction).md",
-    "Project/S-421 for JadeECS (Interview Questions).md",
-    "ARM Cortex-M structure.md",
     "Modern CPP/memory_model.png",
-    "Pasted image 20260922101208.png",
     "Project/QGIS Project",
     "Project/ECDIS",
     "Project",
     "GDAL",
-    "_assets/function_call_stack.png",
     "GIS",
     "Users/akatsuki/Desktop",
-    "Users/akatsuki",
-    "Pasted image 20260928140304.png"
+    "Users/akatsuki"
   ]
 }
