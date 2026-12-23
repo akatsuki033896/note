@@ -148,3 +148,142 @@ read(32, buf, fd); // 编译报错：无法将 int 类型的 32 隐式转换为 
 read(FileHandle(32), buf, fd); // 编译通过了
 ```
 
+### `std::chrono`
+
+Unix 时间戳用一个数字来表示时间点，数字的含义是1970 年 1 月 1 日 00:00:00 到现在有几秒。C 语言用一个 `time_t`，实际上是 `long` 的类型别名来表示时间戳，但它有一个严重的问题： 它可以被当成时间点，也可以被当成时间段，这就造成了巨大的混乱。
+
+```cpp
+time_t t0 = time(NULL);  // 时间点
+...
+time_t t1 = time(NULL);  // 时间点
+time_t dt = t1 - t0;     // 时间段
+```
+
+可能会导致负号写错、分不清时间点还是时间段的问题而且编译器不报错
+
+```cpp
+chrono::system_clock::time_point last = chrono::system_clock::now();
+...
+chrono::system_clock::time_point now = chrono::system_clock::now();
+chrono::system_clock::duration dt = now - last;
+cout << "用了 " << duration_cast<chrono::seconds>(dt).count() << " 秒\n";
+```
+
+改完一看就知道哪个是时间点，哪个是时间段，用错了编译器会报错，单位转换不会混淆。
+
+`chrono` 把 `time_t` 类型封装成了强类型的 `duration` 和 `time_point`
+
+- `time_point` 表示一个具体的时间例如 2024 年 5 月 16 日 18:06:28
+- `duration` 表示一段时间的长度，例如 1 天，2 小时，3 分钟，4 秒
+
+## 空值语义 / `std::optional<T>`
+
+```cpp
+BookInfo *foo(ISBN isbn);
+```
+
+返回指针如果返回了 `NULL` 表示找不到书本，之后又对这个返回值进行解引用就会引发未定义行为。
+
+C++17 引入 `optional<T>`，如果有值则值类型为 `T`，为空则值类型为 `nullopt`。如果一个函数可能成功返回 `T`，也可能失败，那就可以让他返回 `optional<T>`，用 `nullopt` 来表示失败
+
+```cpp
+std::optional<BookInfo> foo(ISBN isbn) {
+    if (找到了) {
+        return BookInfo(...);
+    } else {
+        return std::nullopt;
+    }
+}
+
+auto book = foo(isbn);
+if (book.has_value()) {  // book.has_vlaue() 为 true，则表示有值
+    BookInfo realBook = book.value();
+    print("找到了:", realBook);
+} else {
+    print("找不到这本书");
+}
+```
+
+`optional` 类型可以在 if 条件中自动转换为 bool，判断是否有值，等价于 `.has_value()`：
+
+```cpp
+auto book = foo(isbn);
+if (book) {  // (bool)book 为 true，则表示有值
+    BookInfo realBook = book.value();
+    print("找到了:", realBook);
+} else {
+    print("找不到这本书");
+}
+```
+
+### 访问成员
+
+optional 的 `.value()`，如果没有值，会抛出 `std::bad_optional_access` 异常。 用这个方法可以便捷地把“找不到书本”转换为异常抛出给上游调用者，而不用成堆的 if 判断和返回。
+
+```cpp
+BookInfo book = foo(isbn).value();
+```
+
+也可以通过 `.value_or(默认值)` 指定“找不到书本”时的默认值：
+
+```cpp
+BookInfo defaultBook;
+BookInfo book = foo(isbn).value_or(defaultBook);
+```
+
+可以通过 * 运算符读取其中的值，等价于 `.value()`：
+
+```cpp
+auto book = foo(isbn);
+if (book) {
+    BookInfo realBook = *book;
+    print("找到了:", realBook);
+} else {
+    print("找不到这本书");
+}
+```
+
+optional 也支持 `->` 运算符访问成员：
+
+```cpp
+if (auto book = foo(isbn)) {
+    print("找到了:", book->name);
+    book->readOnline();
+}
+```
+
+| 访问          | 描述              | 备注      |
+| ----------- | --------------- | ------- |
+| `o.value()` | o 里没有值，会抛出异常    |         |
+| `*o`        | o 里没有值，会产生未定义行为 | 不检测是否为空 |
+| `o->func()` | o 里没有值，会产生未定义行为 | 不检测是否为空 |
+
+### 强类型枚举
+
+强类型枚举，显式指定类型，避免传统 `enum` 隐式转换成 `int` 引入的问题，也可以显式指定为 `uint32_t` 等
+
+```cpp
+enum class FileHandle : int {};
+```
+
+```cpp
+enum class Sex {
+    Female = 0,
+    Male = 1,
+    Custom = 2,
+};
+
+
+enum class Sex : uint8_t {
+    Female = 0,
+    Male = 1,
+    Custom = 2,
+};
+
+static_assert(sizeof(Sex) == 1);
+```
+
+- 枚举自动从 `0` 开始赋值，也可以自己指定
+- 需要显式写出 `Sex::` 类型前缀
+- 如果 Sex 范围很小，只需要 `uint8_t` 的内存就够，可以用这个语法指定枚举的类型为 `uint8_t`
+
