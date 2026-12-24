@@ -13,12 +13,12 @@ Part7 - 安全等深线探测
 
 ## 导入目录
 
-默认：`.\Storage\ReadWrite\MapData\S57`
+默认：E:\ECDIS\Storage\ReadWrite\MapData\S57
 
-| 页面“目录类型”                 | 存放位置                               | 文件命名                                                   |
-| ------------------------ | ---------------------------------- | ------------------------------------------------------ |
-| Feature catalogue (FC)   | `<chart根>\FeatureCatalog\`         | `<产品>_FC.xml`，如 `S-101_FC.xml`（SDK 只认以 `FC.xml` 结尾的文件） |
-| Portrayal catalogue (PC) | `<chart根>\ProtrayalCatalog\<产品号>\` | `portrayal_catalogue.xml`                              |
+| 页面“目录类型”                 | 存放位置                                                      | 文件命名                              |
+| ------------------------ | --------------------------------------------------------- | --------------------------------- |
+| Feature catalogue (FC)   | `ECDIS\Storage\ReadWrite\MapData\S57\FeatureCatalog`      | 改成 `<产品>_FC.xml`，如 `S-101_FC.xml` |
+| Portrayal catalogue (PC) | `E:\ECDIS\Storage\ReadWrite\MapData\S57\PortrayalCatalog` | `portrayal_catalogue.xml`         |
 
 
 

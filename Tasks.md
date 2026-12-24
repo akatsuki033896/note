@@ -5,6 +5,8 @@ tags:
 - [ ] `std::visit` 和 `std::variant`
 - [ ] `GsMapboxGL::setGlobalState` 了解maplibre native
 
+## GEOS 在 ecdis-sdk-2使用
+
 | 文件                                                              | 典型用途                                                      |
 | --------------------------------------------------------------- | --------------------------------------------------------- |
 | `GsGeometry.cpp`                                                | `GsGeometryToGEOS` / `GsGeometryFromGEOS` 双向转换            |
@@ -27,3 +29,7 @@ tags:
 
 - **GEOS C API（[`geos_c.h`](rhs:rhs:files-tab/file?{"path":"E:\\ECDIS\\NaviLib\\include\\s57\\geos_c.h","sessionId":"1e1587cc-a770-4ebe-ac9f-c521927199d4"})）**：几何模型（`GsGeometry` 及子类）、`GsCore` 上下文、`GsBaseFeature` 空间谓词、三套 `GsTileBuilder*` 的 Clipper↔GEOS 辅助函数。
 - **GEOS C++ API**：集中在 **碰撞检测**（`GsCollision`）和 **Leglin buffer**（`GsLeglin`），`GsPolygon.cpp` 仅额外引入 `GEOSException` 头。
+
+## 碰撞检测
+
+GEOS C++ API, Geodesic

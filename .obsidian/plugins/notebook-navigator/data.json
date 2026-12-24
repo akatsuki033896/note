@@ -508,7 +508,6 @@
   "folderChildOrder": {},
   "folderAppearances": {},
   "tagIcons": {
-    "gis": "earth",
     "enhancement": "circle-pause"
   },
   "tagColors": {
@@ -517,7 +516,8 @@
     "research": "#8b5cf6",
     "gis": "#f43f5e",
     "parallel101": "#10b981",
-    "bug": "#ef4444"
+    "bug": "#ef4444",
+    "qt": "#84cc16"
   },
   "tagBackgroundColors": {},
   "tagSortOverrides": {},

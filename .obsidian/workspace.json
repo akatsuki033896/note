@@ -4,21 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "6a1cdfe8348df029",
+        "id": "3a82bc7fe736c7c4",
         "type": "tabs",
         "children": [
           {
-            "id": "f489c4fc69150d64",
+            "id": "c17907325de7beec",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Modern CPP/面向对象的访问权限和友元.md",
+                "file": "Qt Events(Another Look at Events).md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "面向对象的访问权限和友元"
+              "title": "Qt Events(Another Look at Events)"
             }
           }
         ]
@@ -89,7 +92,8 @@
               "title": "Notebook Navigator"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -222,10 +226,22 @@
       "notebook-navigator:Notebook Navigator": false
     }
   },
-  "active": "d382d2763bc6362e",
+  "active": "c17907325de7beec",
   "lastOpenFiles": [
-    "Modern CPP/Type Rich API.md",
+    "Qt Display.md",
+    "Qt Events(Another Look at Events).md",
     "Tasks.md",
+    "S-164 BugFix.md",
+    "S-164 Test Guide.md",
+    "S-164_2.0.0_数据集测试验证表.md",
+    "ARM Cortex-M structure.md",
+    "Project/ECDIS Mouse Action.md",
+    "Modern CPP/Parallel101 part.3.2 Lambda 表达式.md",
+    "静态链接.md",
+    "Modern CPP/Parallel101 part.2.2 智能指针.md",
+    "Embedded System without OS.md",
+    "Modern CPP/面向对象的访问权限和友元.md",
+    "Modern CPP/Type Rich API.md",
     "Pasted image 20261216134417.png",
     "Pasted image 20261213233123.png",
     "Pasted image 20261213183644.png",
@@ -235,31 +251,20 @@
     "GIS/欧氏距离在 GIS 空间分析的应用.md",
     "GIS/DE-9IM.md",
     "GIS/GEOS.md",
-    "Qt Display.md",
     "Clippings/LearnOpenGL学习笔记.md",
     "Project/S-421 for JadeECS.md",
     "Pasted image 20261219223703.png",
     "GIS/MBTiles.md",
     "Pasted image 20261219185606.png",
-    "S-164_2.0.0_数据集测试验证表.md",
-    "S-164 BugFix.md",
-    "S-164 Test Guide.md",
     "Modern CPP/Effective C++ TLDR;.md",
-    "Project/ECDIS Mouse Action.md",
     "GsChartManage-S101数据库海图信息查询.md",
     "RTOS Introduction.md",
     "S-164_2.0.0_数据集测试验证表.md.new",
-    "Embedded System without OS.md",
     "S-164_2.0.0_数据集测试验证表.markdown",
     "Reading Stack When Debugging.md",
     "GIS/Electric Navigation Chart(ENC).md",
     "Modern CPP/Parallel101 part.1 学现代 C++ 从 CMake 学起.md",
     "Single_Source_Build.png",
-    "GIS/Build GDAL on macOS.md",
-    "Modern CPP/Type Casting.md",
-    "Git Quick Start.md",
-    "Head First to Claude Code.md",
-    "Clippings/使用智能体编码的最佳实践.md",
     "Clippings",
     "Modern CPP/memory_model.png",
     "Project/QGIS Project",
